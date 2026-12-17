@@ -1,0 +1,699 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="Robots" content="noindex">
+	<title>M A Z D A</title>
+	<link rel="stylesheet" href="esicont/srvc/html/mazda-css-en.css" type="text/css" id="content-base-css">
+	<style id="app-shell-css">
+		* {
+			box-sizing: border-box;
+		}
+		html, body {
+			margin: 0;
+			padding: 0;
+			height: 100%;
+			overflow: hidden;
+			font-family: Arial, Helvetica, sans-serif;
+			font-size: 13px;
+			background-color: #ffffff;
+			color: #000000;
+		}
+		#app-shell {
+			display: flex;
+			flex-direction: column;
+			height: 100vh;
+			width: 100vw;
+		}
+		/* Top header (replaces main_menu frame) */
+		#top-bar {
+			flex: 0 0 auto;
+			background-color: #787c81;
+			display: flex;
+			align-items: center;
+			padding: 0 8px 0 0;
+			min-height: 70px;
+			border-bottom: 1px solid #444;
+			gap: 12px;
+			overflow-x: auto;
+		}
+		#top-logo {
+			flex: 0 0 auto;
+			display: block;
+		}
+		#top-controls {
+			display: flex;
+			flex-direction: column;
+			gap: 4px;
+			flex: 1 1 auto;
+			min-width: 0;
+		}
+		#top-row-1 {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+		.model-badge {
+			display: inline-flex;
+			border: 1px solid #000;
+			background: #fff;
+		}
+		.model-badge .model-name {
+			background: #333333;
+			color: #ffffff;
+			font-size: 16px;
+			font-weight: bold;
+			padding: 2px 14px;
+		}
+		.model-badge .model-vin {
+			background: #666666;
+			padding: 2px 14px;
+			font-size: 16px;
+		}
+		.model-badge .model-vin a {
+			color: #9ecbff;
+			text-decoration: underline;
+		}
+		#top-row-2 {
+			display: flex;
+			align-items: center;
+			border: 1px solid #000;
+			background: #AEB1BB;
+			width: fit-content;
+		}
+		#top-row-2 a, #top-row-2 button, #top-row-2 .doc-code {
+			padding: 4px 12px;
+			border-right: 1px solid #000;
+			font-size: 12px;
+			color: #000000;
+			text-decoration: none;
+			background: transparent;
+			border-top: none;
+			border-bottom: none;
+			border-left: none;
+			cursor: pointer;
+			white-space: nowrap;
+			font-family: inherit;
+		}
+		#top-row-2 a:hover, #top-row-2 button:hover {
+			color: #981A1A;
+			text-decoration: underline;
+		}
+		#top-row-2 .srt-link {
+			color: #0000ff;
+			font-size: 13px;
+		}
+		#top-row-2 .doc-code {
+			background: #333333;
+			color: #ffffff;
+			border-right: none;
+			cursor: default;
+		}
+		#top-row-2 button:disabled {
+			opacity: 0.45;
+			cursor: default;
+			text-decoration: none;
+		}
+
+		/* Main workspace (replaces bottom frameset) */
+		#workspace {
+			flex: 1 1 auto;
+			display: flex;
+			min-height: 0;
+			width: 100%;
+		}
+
+		/* Left column (replaces srvc_menu + left_menu frames) */
+		#sidebar {
+			flex: 0 0 280px;
+			width: 280px;
+			min-width: 200px;
+			max-width: 50vw;
+			display: flex;
+			flex-direction: column;
+			background: #d3d3d3 url("esicont/esi_common/images/left_bg.png") repeat;
+			border-right: 2px solid #999;
+			min-height: 0;
+		}
+		#srvc-bar {
+			flex: 0 0 auto;
+			padding: 10px 8px;
+			background: #b8bcc4 url("esicont/esi_common/images/top_back.png") repeat;
+			border-bottom: 1px solid #888;
+		}
+		#srvckbn {
+			width: 100%;
+			padding: 4px;
+			font-size: 12px;
+		}
+		#toc-container {
+			flex: 1 1 auto;
+			overflow: auto;
+			padding: 6px 4px 20px 4px;
+			font-family: Verdana, Arial, sans-serif;
+			font-size: 11px;
+		}
+		#toc-container ul {
+			margin: 2px 0 2px 14px;
+			padding: 0;
+			list-style: none;
+		}
+		#toc-container > ul {
+			margin-left: 4px;
+		}
+		#toc-container li {
+			margin: 2px 0;
+			list-style: none;
+			white-space: nowrap;
+			vertical-align: middle;
+		}
+		#toc-container li img {
+			cursor: pointer;
+			vertical-align: middle;
+			margin-right: 4px;
+		}
+		#toc-container li img.clsNoHand,
+		#toc-container li img.noHand {
+			cursor: default;
+		}
+		#toc-container a {
+			color: #003366;
+			text-decoration: none;
+			cursor: pointer;
+		}
+		#toc-container a:hover {
+			color: #003366;
+			text-decoration: underline;
+		}
+		#toc-container a.clsCurrentLI {
+			background-color: #ff0000;
+			color: #ffffff;
+			padding: 0 3px;
+		}
+		#toc-container a.toc-synced {
+			font-weight: bold;
+		}
+		#toc-container ul.hdn,
+		#toc-container ul.clsHidden {
+			display: none;
+		}
+		#toc-container ul.clsShown {
+			display: block;
+		}
+		.clsLoadMsg {
+			border: 1px solid #000;
+			padding: 1px 6px;
+			width: 140px;
+			background-color: ivory;
+			font-size: 11px;
+		}
+
+		/* Right pane (replaces main frame) */
+		#main-pane {
+			flex: 1 1 auto;
+			overflow: auto;
+			background-color: #ffffff;
+			padding: 12px 18px 36px 18px;
+			min-width: 0;
+		}
+		#main-content {
+			font-family: Arial, Helvetica, sans-serif;
+			font-size: 12px;
+		}
+		.splash-wrap {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			min-height: 75vh;
+			background: #dcdcdc;
+			margin: -12px -18px -36px -18px;
+			padding: 24px;
+		}
+	</style>
+</head>
+<body>
+	<div id="app-shell">
+		<header id="top-bar">
+			<img id="top-logo" src="esicont/esi_common/images/title_l.gif" width="262" height="70" alt="MAZDA">
+			<div id="top-controls">
+				<div id="top-row-1">
+					<div class="model-badge">
+						<span class="model-name">Mazda2 (DJ)</span>
+						<span class="model-vin"><a target="_blank" href="esicont/menu/vin.html">VIN</a></span>
+					</div>
+				</div>
+				<div id="top-row-2">
+					<a class="srt-link" target="_blank" href="srt_root/Mazda2/pdf/EGF/mazda2/index_EN.htm">SRT (Suggested Repair Times)</a>
+					<a target="_blank" href="esicont/menu/foreword.html">FOREWORD</a>
+					<button type="button" id="btn-back" title="Back" disabled>&#9664; Back</button>
+					<button type="button" id="btn-forward" title="Forward" disabled>Forward &#9654;</button>
+					<button type="button" id="btn-lang" title="Switch English / Vietnamese (uses esicont/vi_translations.json)">Lang: EN</button>
+					<span class="doc-code">D9H1-1A-21B</span>
+				</div>
+			</div>
+		</header>
+
+		<div id="workspace">
+			<aside id="sidebar">
+				<div id="srvc-bar">
+					<select id="srvckbn" name="srvckbn" aria-label="Service Manual">
+						<option value="S04" data-menu="esicont/srvc/html/left_menu_S04.html">Wiring Diagram</option>
+						<option value="S02" data-menu="esicont/srvc/html/left_menu_S02.html">Technical Guide</option>
+						<option value="S21" data-menu="esicont/srvc/html/left_menu_S21.html">Technical Quick Guide</option>
+						<option value="S01" data-menu="esicont/srvc/html/left_menu_S01.html" selected>Workshop Manual</option>
+						<option value="A32" data-menu="esicont/engine/A32/html/left_menu_A32.html">SKYACTIV-D 1.5 [Engine WM]</option>
+						<option value="A27" data-menu="esicont/engine/A27/html/left_menu_A27.html">SKYACTIV-G 1.3/1.5/2.0/2.5 [Engine WM]</option>
+						<option value="B47" data-menu="esicont/mission/B47/html/left_menu_B47.html">F65M-R, F66M-R [MT WM]</option>
+						<option value="B46" data-menu="esicont/mission/B46/html/left_menu_B46.html">CW6A-EL [AT WM]</option>
+						<option value="B38" data-menu="esicont/mission/B38/html/left_menu_B38.html">EW6A(X)-EL, FW6A(X)-EL [AT WM]</option>
+						<option value="S05" data-menu="esicont/srvc/html/left_menu_S05.html">Bodyshop Manual</option>
+						<option value="S08" data-menu="esicont/srvc/html/left_menu_S08.html">Technical Data</option>
+						<option value="S20" data-menu="esicont/srvc/html/left_menu_S20.html">Maintenance and care</option>
+					</select>
+				</div>
+				<nav id="toc-container" aria-label="Table of Contents"></nav>
+			</aside>
+
+			<main id="main-pane">
+				<div id="main-content"></div>
+			</main>
+		</div>
+	</div>
+
+	<script>
+	(function () {
+		const tocContainer = document.getElementById("toc-container");
+		const mainPane = document.getElementById("main-pane");
+		const mainContent = document.getElementById("main-content");
+		const srvcSelect = document.getElementById("srvckbn");
+		const btnBack = document.getElementById("btn-back");
+		const btnForward = document.getElementById("btn-forward");
+		const btnLang = document.getElementById("btn-lang");
+
+		const PLUS_ICON = "esicont/esi_common/images/plus2.png";
+		const MINUS_ICON = "esicont/esi_common/images/minus2.png";
+		const loadedStyles = new Set([
+			new URL("esicont/srvc/html/mazda-css-en.css", window.location.href).href
+		]);
+
+		let currentLang = localStorage.getItem("mazda_sm_lang") === "vi" ? "vi" : "en";
+		let viDict = null;
+		const origTextMap = new WeakMap();
+		const origTitleMap = new WeakMap();
+
+		function normalizeSeg(text) {
+			return text.replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
+		}
+
+		async function ensureViDict(forceReload = false) {
+			if (viDict && !forceReload) return viDict;
+			try {
+				const res = await fetch("esicont/vi_translations.json?t=" + Date.now());
+				if (!res.ok) throw new Error("HTTP " + res.status);
+				viDict = await res.json();
+			} catch (e) {
+				viDict = {};
+			}
+			return viDict;
+		}
+
+		function applyLanguageToRoot(rootEl) {
+			if (!rootEl) return;
+			const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null);
+			let node;
+			while ((node = walker.nextNode())) {
+				const parentTag = node.parentElement ? node.parentElement.tagName : "";
+				if (parentTag === "SCRIPT" || parentTag === "STYLE") continue;
+				if (!origTextMap.has(node)) {
+					origTextMap.set(node, node.nodeValue);
+				}
+				const orig = origTextMap.get(node);
+				if (currentLang === "vi" && viDict) {
+					const norm = normalizeSeg(orig);
+					if (norm && Object.prototype.hasOwnProperty.call(viDict, norm)) {
+						const lead = orig.match(/^\s*/)[0];
+						const trail = orig.match(/\s*$/)[0];
+						node.nodeValue = lead + viDict[norm] + trail;
+					}
+				} else {
+					node.nodeValue = orig;
+				}
+			}
+			rootEl.querySelectorAll("[title]").forEach((el) => {
+				if (!origTitleMap.has(el)) {
+					origTitleMap.set(el, el.getAttribute("title"));
+				}
+				const origT = origTitleMap.get(el);
+				if (currentLang === "vi" && viDict) {
+					const norm = normalizeSeg(origT);
+					if (norm && Object.prototype.hasOwnProperty.call(viDict, norm)) {
+						el.setAttribute("title", viDict[norm]);
+					}
+				} else {
+					el.setAttribute("title", origT);
+				}
+			});
+		}
+
+		function updateLangButton() {
+			if (currentLang === "vi") {
+				btnLang.textContent = "Lang: VI";
+				btnLang.style.background = "#1e7e34";
+				btnLang.style.color = "#ffffff";
+				document.documentElement.lang = "vi";
+			} else {
+				btnLang.textContent = "Lang: EN";
+				btnLang.style.background = "transparent";
+				btnLang.style.color = "#000000";
+				document.documentElement.lang = "en";
+			}
+		}
+
+		let currentSieCd = "";
+		let currentDocUrl = "";
+		let activeLinkEl = null;
+		let syncedLinkEl = null;
+		const navHistory = [];
+		let navIndex = -1;
+
+		function showSplash() {
+			currentSieCd = "";
+			currentDocUrl = "";
+			mainContent.innerHTML =
+				'<div class="splash-wrap">' +
+				'<img src="esicont/esi_common/images/default_S01.png" width="250" height="250" alt="MAZDA ESI">' +
+				'</div>';
+			mainPane.scrollTop = 0;
+		}
+
+		function updateNavButtons() {
+			btnBack.disabled = navIndex <= 0;
+			btnForward.disabled = navIndex < 0 || navIndex >= navHistory.length - 1;
+		}
+
+		function resolveUrl(raw, baseUrl) {
+			if (!raw) return raw;
+			const trimmed = raw.trim();
+			if (
+				trimmed.startsWith("#") ||
+				trimmed.startsWith("javascript:") ||
+				trimmed.startsWith("mailto:") ||
+				trimmed.startsWith("data:")
+			) {
+				return trimmed;
+			}
+			try {
+				return new URL(trimmed, baseUrl).href;
+			} catch (e) {
+				return raw;
+			}
+		}
+
+		function rewriteUrls(rootEl, baseUrl) {
+			rootEl.querySelectorAll("[src]").forEach((el) => {
+				const raw = el.getAttribute("src");
+				if (raw) el.setAttribute("src", resolveUrl(raw, baseUrl));
+			});
+			rootEl.querySelectorAll("[href]").forEach((el) => {
+				const raw = el.getAttribute("href");
+				if (raw) el.setAttribute("href", resolveUrl(raw, baseUrl));
+			});
+			rootEl.querySelectorAll("object[data]").forEach((el) => {
+				const raw = el.getAttribute("data");
+				if (raw) el.setAttribute("data", resolveUrl(raw, baseUrl));
+			});
+		}
+
+		function getNextUL(li) {
+			for (let i = 0; i < li.children.length; i++) {
+				if (li.children[i].tagName === "UL") return li.children[i];
+			}
+			if (li.nextElementSibling && li.nextElementSibling.tagName === "UL") {
+				return li.nextElementSibling;
+			}
+			return null;
+		}
+
+		async function loadLeftMenu(menuRelUrl) {
+			const fullMenuUrl = new URL(menuRelUrl, window.location.href).href;
+			tocContainer.innerHTML = '<div class="clsLoadMsg">Now Reading...</div>';
+			activeLinkEl = null;
+			syncedLinkEl = null;
+			try {
+				const res = await fetch(fullMenuUrl);
+				if (!res.ok) throw new Error("HTTP " + res.status);
+				const html = await res.text();
+				const doc = new DOMParser().parseFromString(html, "text/html");
+				const ulRoot = doc.getElementById("ulRoot");
+				if (!ulRoot) {
+					tocContainer.innerHTML = "<p>Menu not found.</p>";
+					return;
+				}
+				ulRoot.querySelectorAll("iframe, script").forEach((el) => el.remove());
+				rewriteUrls(ulRoot, fullMenuUrl);
+				ulRoot.style.display = "block";
+				tocContainer.innerHTML = "";
+				tocContainer.appendChild(document.importNode(ulRoot, true));
+				if (currentLang === "vi") applyLanguageToRoot(tocContainer);
+			} catch (err) {
+				tocContainer.innerHTML = "<p>Failed to load menu: " + err.message + "</p>";
+			}
+		}
+
+		async function toggleFolderNode(li) {
+			const img = li.querySelector(":scope > img");
+			const link = li.querySelector(":scope > a");
+			const ul = getNextUL(li);
+			if (!ul) return;
+
+			if (li.classList.contains("kidShown")) {
+				li.classList.remove("kidShown");
+				li.classList.add("kid");
+				ul.className = "clsHidden";
+				if (img) img.src = PLUS_ICON;
+				return;
+			}
+
+			if (ul.children.length > 0) {
+				li.classList.remove("kid");
+				li.classList.add("kidShown");
+				ul.className = "clsShown";
+				if (img) img.src = MINUS_ICON;
+				return;
+			}
+
+			if (!link || !link.href) return;
+			li.classList.remove("kid");
+			li.classList.add("kidShown");
+			ul.className = "clsShown";
+			if (img) img.src = MINUS_ICON;
+			ul.innerHTML = '<li><div class="clsLoadMsg">Now Reading...</div></li>';
+
+			try {
+				const nodeUrl = link.href;
+				const res = await fetch(nodeUrl);
+				if (!res.ok) throw new Error("HTTP " + res.status);
+				const html = await res.text();
+				const doc = new DOMParser().parseFromString(html, "text/html");
+				const chunk = doc.getElementById("chunk") || doc.body;
+				rewriteUrls(chunk, nodeUrl);
+				ul.innerHTML = chunk.innerHTML;
+				if (currentLang === "vi") applyLanguageToRoot(ul);
+			} catch (err) {
+				li.classList.remove("kidShown");
+				li.classList.add("kid");
+				ul.className = "clsHidden";
+				ul.innerHTML = "";
+				if (img) img.src = PLUS_ICON;
+			}
+		}
+
+		function ensureDocumentStyles(doc, docUrl) {
+			const shellCss = document.getElementById("app-shell-css");
+			doc.querySelectorAll('link[rel="stylesheet"]').forEach((lnk) => {
+				const raw = lnk.getAttribute("href");
+				if (!raw) return;
+				const abs = resolveUrl(raw, docUrl);
+				if (loadedStyles.has(abs)) return;
+				loadedStyles.add(abs);
+				const newLink = document.createElement("link");
+				newLink.rel = "stylesheet";
+				newLink.type = "text/css";
+				newLink.href = abs;
+				document.head.insertBefore(newLink, shellCss);
+			});
+		}
+
+		function scrollToHash(hash) {
+			if (!hash) {
+				mainPane.scrollTop = 0;
+				return;
+			}
+			const id = decodeURIComponent(hash.replace(/^#/, ""));
+			const target =
+				mainContent.querySelector('[name="' + CSS.escape(id) + '"]') ||
+				mainContent.querySelector("#" + CSS.escape(id));
+			if (target) {
+				target.scrollIntoView({ behavior: "auto", block: "start" });
+			} else {
+				mainPane.scrollTop = 0;
+			}
+		}
+
+		async function loadDocument(rawUrl, pushHistory = true) {
+			const parsed = new URL(rawUrl, window.location.href);
+			const baseDocUrl = parsed.origin + parsed.pathname + parsed.search;
+			const hash = parsed.hash;
+
+			// If same document and only hash changed, just scroll
+			if (currentDocUrl === baseDocUrl && hash) {
+				scrollToHash(hash);
+				return;
+			}
+
+			try {
+				const res = await fetch(baseDocUrl);
+				if (!res.ok) throw new Error("HTTP " + res.status);
+				const html = await res.text();
+				const doc = new DOMParser().parseFromString(html, "text/html");
+				ensureDocumentStyles(doc, baseDocUrl);
+				rewriteUrls(doc.body, baseDocUrl);
+
+				mainContent.innerHTML = doc.body.innerHTML;
+				currentDocUrl = baseDocUrl;
+				if (currentLang === "vi") applyLanguageToRoot(mainContent);
+
+				// Derive siecd from filename
+				const fileName = parsed.pathname.split("/").pop() || "";
+				const dotIdx = fileName.indexOf(".htm");
+				if (dotIdx !== -1) {
+					currentSieCd = fileName.substring(0, dotIdx);
+				}
+
+				if (pushHistory) {
+					navHistory.splice(navIndex + 1);
+					navHistory.push(parsed.href);
+					navIndex = navHistory.length - 1;
+					updateNavButtons();
+				}
+
+				scrollToHash(hash);
+			} catch (err) {
+				mainContent.innerHTML =
+					"<p style='color:#900;'>Failed to load document (" + err.message + "): " + baseDocUrl + "</p>";
+			}
+		}
+
+		// Handle clicks in TOC tree
+		tocContainer.addEventListener("click", (e) => {
+			const li = e.target.closest("li");
+			if (!li || !tocContainer.contains(li)) return;
+
+			const link = li.querySelector(":scope > a");
+			if (!link) return;
+
+			e.preventDefault();
+
+			if (syncedLinkEl && syncedLinkEl !== link) {
+				syncedLinkEl.classList.remove("toc-synced");
+			}
+			link.classList.add("toc-synced");
+			syncedLinkEl = link;
+
+			if (li.classList.contains("kid") || li.classList.contains("kidShown")) {
+				toggleFolderNode(li);
+				return;
+			}
+
+			if (link.target === "main" || link.getAttribute("target") === "main") {
+				if (activeLinkEl) activeLinkEl.classList.remove("clsCurrentLI");
+				link.classList.add("clsCurrentLI");
+				activeLinkEl = link;
+				currentSieCd = link.getAttribute("name") || "";
+				loadDocument(link.href, true);
+			} else if (link.href) {
+				window.open(link.href, link.target || "_blank");
+			}
+		});
+
+		// Handle internal cross-reference links inside loaded articles
+		mainContent.addEventListener("click", (e) => {
+			const a = e.target.closest("a[href]");
+			if (!a || !mainContent.contains(a)) return;
+			const rawHref = a.getAttribute("href");
+			if (!rawHref || rawHref.startsWith("javascript:")) return;
+			if (a.getAttribute("target") === "_blank") return;
+
+			if (rawHref.startsWith("#")) {
+				e.preventDefault();
+				scrollToHash(rawHref);
+				return;
+			}
+
+			const targetUrl = new URL(a.href, window.location.href);
+			if (
+				targetUrl.origin === window.location.origin &&
+				/\.html?$/i.test(targetUrl.pathname)
+			) {
+				e.preventDefault();
+				loadDocument(targetUrl.href, true);
+			}
+		});
+
+		// Service manual dropdown change
+		srvcSelect.addEventListener("change", () => {
+			const opt = srvcSelect.options[srvcSelect.selectedIndex];
+			const menuUrl = opt.getAttribute("data-menu");
+			if (menuUrl) {
+				loadLeftMenu(menuUrl);
+				showSplash();
+			}
+		});
+
+		// Back / Forward buttons
+		btnBack.addEventListener("click", () => {
+			if (navIndex > 0) {
+				navIndex--;
+				updateNavButtons();
+				loadDocument(navHistory[navIndex], false);
+			}
+		});
+		btnForward.addEventListener("click", () => {
+			if (navIndex < navHistory.length - 1) {
+				navIndex++;
+				updateNavButtons();
+				loadDocument(navHistory[navIndex], false);
+			}
+		});
+
+		// EN / VI toggle button
+		btnLang.addEventListener("click", async () => {
+			if (currentLang === "en") {
+				const dict = await ensureViDict(true);
+				if (Object.keys(dict).length === 0) {
+					alert("Chưa có dữ liệu dịch trong esicont/vi_translations.json.\nHãy chạy translate_tools\\translate_sm.py trước.");
+					return;
+				}
+				currentLang = "vi";
+			} else {
+				currentLang = "en";
+			}
+			localStorage.setItem("mazda_sm_lang", currentLang);
+			updateLangButton();
+			applyLanguageToRoot(tocContainer);
+			applyLanguageToRoot(mainContent);
+		});
+
+		// Initial load
+		updateLangButton();
+		showSplash();
+		const initialOpt = srvcSelect.options[srvcSelect.selectedIndex];
+		(async () => {
+			if (currentLang === "vi") await ensureViDict();
+			await loadLeftMenu(initialOpt.getAttribute("data-menu"));
+		})();
+	})();
+	</script>
+</body>
+</html>
